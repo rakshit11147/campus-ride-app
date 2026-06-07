@@ -76,4 +76,5 @@ model Rating {
   ride         Ride    @relation(fields: [rideId], references: [id])
 
   createdAt   DateTime @default(now())
+  
 }
