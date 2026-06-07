@@ -15,12 +15,23 @@ export default function RegisterPage() {
           placeholder="Email"
           className="w-full border p-2 rounded"
         />
-
+        
         <input
-          type="password"
-          placeholder="Password"
-          className="w-full border p-2 rounded"
-        />
+        type="password"
+        placeholder="Password"
+        className="w-full border p-2 rounded"
+      />
+      
+      <div>
+        <label className="block mb-2 font-medium">
+          Register As
+        </label>
+      
+        <select className="w-full border p-2 rounded">
+          <option>Passenger</option>
+          <option>Driver</option>
+        </select>
+      </div>
 
         <button className="w-full border p-2 rounded">
           Register
