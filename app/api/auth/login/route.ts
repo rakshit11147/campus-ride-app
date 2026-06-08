@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 export async function POST(request: Request) {
   try {
@@ -14,8 +15,13 @@ export async function POST(request: Request) {
 
     if (!user) {
       return NextResponse.json(
-        { success: false, message: "User not found" },
-        { status: 404 }
+        {
+          success: false,
+          message: "User not found",
+        },
+        {
+          status: 404,
+        }
       );
     }
 
@@ -26,16 +32,42 @@ export async function POST(request: Request) {
 
     if (!validPassword) {
       return NextResponse.json(
-        { success: false, message: "Invalid password" },
-        { status: 401 }
+        {
+          success: false,
+          message: "Invalid password",
+        },
+        {
+          status: 401,
+        }
       );
     }
+    
 
-    return NextResponse.json({
+    const token = jwt.sign(
+      {
+        userId: user.id,
+        role: user.role,
+      },
+      "7777777",
+      {
+        expiresIn: "7d",
+      }
+    );
+
+    const response = NextResponse.json({
       success: true,
       userId: user.id,
       role: user.role,
     });
+
+    response.cookies.set("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      path: "/",
+    });
+
+    return response;
   } catch (error) {
     console.error(error);
 
@@ -44,7 +76,9 @@ export async function POST(request: Request) {
         success: false,
         message: "Login failed",
       },
-      { status: 500 }
+      {
+        status: 500,
+      }
     );
   }
 }
