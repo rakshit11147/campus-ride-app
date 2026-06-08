@@ -1,3 +1,4 @@
+import Input from "@/components/Input";
 import Navbar from "@/components/Navbar";
 export default function RegisterPage() {
   return (
@@ -7,22 +8,22 @@ export default function RegisterPage() {
       <div className="w-96 space-y-4">
         <h1 className="text-3xl font-bold">Register</h1>
 
-        <input
+        <Input
           type="text"
           placeholder="Full Name"
-          className="w-full border p-2 rounded"
+
         />
 
-        <input
+        <Input
           type="Mobile Number"
           placeholder="Mobile Number"
-          className="w-full border p-2 rounded"
+
         />
         
-        <input
+        <Input
         type="password"
         placeholder="Password"
-        className="w-full border p-2 rounded"
+
       />
       
       <div>
