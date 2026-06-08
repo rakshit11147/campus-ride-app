@@ -1,6 +1,11 @@
+"use client";
+import { useState } from "react";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 export default function PassengerDashboard() {
+  const [pickup, setPickup] = useState("");
+  const [destination, setDestination] = useState("");
+  const [passengers, setPassengers] = useState("");
   return (
     <main className="min-h-screen p-6">
       <h1 className="text-4xl font-bold mb-6">
@@ -19,16 +24,21 @@ export default function PassengerDashboard() {
   <div className="space-y-4">
     <Input
       placeholder="Pickup Location"
-
+      value={pickup}
+      onChange={(e) => setPickup(e.target.value)}
     />
 
     <Input
       placeholder="Destination"
+      value={destination}
+      onChange={(e) => setDestination(e.target.value)}
 
     />
 
     <Input
       placeholder="Number of Passengers"
+      value={passengers}
+      onChange={(e) => setPassengers(e.target.value)}
 
     />
 
