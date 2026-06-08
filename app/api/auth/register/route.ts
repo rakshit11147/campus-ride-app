@@ -4,8 +4,15 @@ import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
   try {
-    const { name, mobile, password, role } =
-      await request.json();
+    const {
+      name,
+      mobile,
+      password,
+      role,
+      vehicleNumber,
+      vehicleModel,
+      licenseNumber,
+    } = await request.json();
 
     const hashedPassword = await bcrypt.hash(
       password,
@@ -24,9 +31,21 @@ export async function POST(request: Request) {
       },
     });
 
+    if (role === "Driver") {
+      await prisma.driver.create({
+        data: {
+          userId: user.id,
+          vehicleNumber,
+          vehicleModel,
+          licenseNumber,
+        },
+      });
+    }
+
     return NextResponse.json({
       success: true,
       userId: user.id,
+      message: "Registration successful",
     });
   } catch (error) {
     console.error(error);
@@ -36,7 +55,9 @@ export async function POST(request: Request) {
         success: false,
         message: "Registration failed",
       },
-      { status: 500 }
+      {
+        status: 500,
+      }
     );
   }
 }

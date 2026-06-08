@@ -4,6 +4,9 @@ import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Navbar from "@/components/Navbar";
 export default function RegisterPage() {
+const [vehicleNumber, setVehicleNumber] = useState("");
+const [vehicleModel, setVehicleModel] = useState("");
+const [licenseNumber, setLicenseNumber] = useState("");
 const [name, setName] = useState("");
 const [mobile, setMobile] = useState("");
 const [password, setPassword] = useState("");
@@ -52,6 +55,36 @@ const [role, setRole] = useState("Passenger");
           <option>Passenger</option>
           <option>Driver</option>
         </select>
+        {role === "Driver" && (
+  <>
+    <Input
+      type="text"
+      placeholder="Vehicle Number"
+      value={vehicleNumber}
+      onChange={(e) =>
+        setVehicleNumber(e.target.value)
+      }
+    />
+
+    <Input
+      type="text"
+      placeholder="Vehicle Model"
+      value={vehicleModel}
+      onChange={(e) =>
+        setVehicleModel(e.target.value)
+      }
+    />
+
+    <Input
+      type="text"
+      placeholder="License Number"
+      value={licenseNumber}
+      onChange={(e) =>
+        setLicenseNumber(e.target.value)
+      }
+    />
+   </>
+   )} 
       </div>
 
         <Button
@@ -66,12 +99,21 @@ const [role, setRole] = useState("Passenger");
               mobile,
               password,
               role,
+              vehicleNumber,
+              vehicleModel,
+              licenseNumber,
             }),
           });
       
           const data = await response.json();
-      
-          console.log(data);
+
+          if (data.success) {
+          alert("Registration successful!");
+
+           window.location.href = "/login";
+          } else {
+           alert(data.message);
+          }
         }}
         >
           Register
