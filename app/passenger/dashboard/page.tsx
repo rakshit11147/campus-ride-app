@@ -5,6 +5,10 @@ export default function PassengerDashboard() {
         Passenger Dashboard
       </h1>
 
+      <p className="text-gray-400 mb-8">
+        Book rides and track your campus travel
+      </p>
+
       <div className="border p-4 rounded-lg">
         <p>No rides booked yet.</p>
       </div>
