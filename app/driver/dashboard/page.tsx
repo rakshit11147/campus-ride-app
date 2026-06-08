@@ -1,3 +1,4 @@
+import Button from "@/components/Button";
 export default function DriverDashboard() {
   return (
     <main className="min-h-screen p-6">
@@ -19,9 +20,9 @@ export default function DriverDashboard() {
           <p><strong>To:</strong> IIT Roorkee Hostel</p>
           <p><strong>Passengers:</strong> 2</p>
 
-          <button className="bg-white text-black px-4 py-2 rounded-lg mt-4">
+          <Button>
             Accept Ride
-          </button>
+          </Button>
         
       </div>
     </main>
