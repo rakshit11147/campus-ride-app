@@ -11,6 +11,7 @@ export default function Navbar() {
 
       <div className="flex gap-4">
         <Link href="/">Home</Link>
+        <Link href="/profile">Profile</Link>
         <Link href="/login">Login</Link>
         <Link href="/register">Register</Link>
         <Link href="/passenger/dashboard">Passenger</Link>

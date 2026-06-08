@@ -1,7 +1,8 @@
-type InputProps = {
+export type InputProps = {
     type?: string;
     placeholder: string;
     value?: string;
+    readOnly?: boolean;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   };
   
@@ -9,6 +10,7 @@ type InputProps = {
     type = "text",
     placeholder,
     value,
+    readOnly,
     onChange,
   }: InputProps) {
     return (
@@ -16,6 +18,7 @@ type InputProps = {
         type={type}
         placeholder={placeholder}
         value={value}
+        readOnly={readOnly}
         onChange={onChange}
         className="w-full border p-3 rounded-lg"
       />
