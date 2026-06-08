@@ -5,8 +5,8 @@ export default function LoginPage() {
         <h1 className="text-3xl font-bold">Login</h1>
 
         <input
-          type="email"
-          placeholder="Email"
+          type="Mobile Number"
+          placeholder="Mobile Number"
           className="w-full border p-2 rounded"
         />
 
@@ -16,7 +16,7 @@ export default function LoginPage() {
           className="w-full border p-2 rounded"
         />
 
-        <button className="w-full border p-2 rounded">
+        <button className="w-full bg-white text-black p-3 rounded-lg font-semibold hover:bg-gray-200 transition">
           Login
         </button>
       </div>
