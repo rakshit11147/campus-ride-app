@@ -23,7 +23,7 @@ enum RideStatus {
 model User {
   id        String   @id @default(cuid())
   name      String
-  email     String   @unique
+  mobile     String   @unique
   password  String
   role      UserRole
 
