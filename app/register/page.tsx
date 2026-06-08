@@ -54,7 +54,26 @@ const [role, setRole] = useState("Passenger");
         </select>
       </div>
 
-        <Button>
+        <Button
+        onClick={async () => {
+          const response = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name,
+              mobile,
+              password,
+              role,
+            }),
+          });
+      
+          const data = await response.json();
+      
+          console.log(data);
+        }}
+        >
           Register
         </Button>
       </div>
