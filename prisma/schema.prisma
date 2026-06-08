@@ -34,16 +34,23 @@ model User {
 }
 
 model Driver {
-  id            String   @id @default(cuid())
-  userId        String   @unique
-  vehicleNumber String
-  isOnline      Boolean  @default(false)
+  id               String   @id @default(cuid())
+  userId           String   @unique
 
-  user          User     @relation(fields: [userId], references: [id])
+  vehicleNumber    String
+  vehicleModel     String
 
-  rides         Ride[]
+  licenseNumber    String
 
-  createdAt     DateTime @default(now())
+  verificationStatus String @default("PENDING")
+
+  isOnline         Boolean @default(false)
+
+  user             User @relation(fields: [userId], references: [id])
+
+  rides            Ride[]
+
+  createdAt        DateTime @default(now())
 }
 
 model Ride {
