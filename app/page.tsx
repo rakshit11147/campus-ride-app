@@ -1,9 +1,29 @@
 export default function Home() {
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <h1 className="text-4xl font-bold">
-      Real-Time Campus Mobility and Ride Management Platform
+    <main className="min-h-screen flex flex-col items-center justify-center text-center p-6">
+      <h1 className="text-5xl font-bold mb-4">
+        Campus Ride Platform
       </h1>
+
+      <p className="text-gray-400 mb-8 max-w-xl">
+        A real-time campus ride sharing platform connecting passengers and drivers.
+      </p>
+
+      <div className="flex gap-4">
+        <a
+          href="/login"
+          className="bg-white text-black px-6 py-3 rounded-lg"
+        >
+          Login
+        </a>
+
+        <a
+          href="/register"
+          className="border px-6 py-3 rounded-lg"
+        >
+          Register
+        </a>
+      </div>
     </main>
   );
 }
