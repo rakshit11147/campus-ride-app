@@ -45,6 +45,16 @@ export default function PassengerDashboard() {
     <Button>
       Request Ride
     </Button>
+
+  <div className="mt-6 text-left">
+   <h3 className="font-semibold mb-2">
+    Ride Preview
+   </h3>
+
+   <p>Pickup: {pickup || "-"}</p>
+   <p>Destination: {destination || "-"}</p>
+   <p>Passengers: {passengers || "-"}</p>
+  </div>
   </div>
   </div>
 
