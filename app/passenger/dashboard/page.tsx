@@ -9,13 +9,23 @@ export default function PassengerDashboard() {
         Book rides and track your campus travel
       </p>
 
-      <div className="border p-4 rounded-lg">
-        <p>No rides booked yet.</p>
+      <div className="border rounded-lg p-8 text-center">
+       <h2 className="text-2xl font-semibold mb-3">
+         No Rides Yet
+       </h2>
 
-      <button className="bg-white text-black px-6 py-2 rounded-lg mb-6">
+      <p className="text-gray-400 mb-6">
+        Book your first campus ride to get started.
+      </p>
+
+      <button className="bg-white text-black px-6 py-3 rounded-lg">
         Book New Ride
       </button>
-      </div>
+    </div>
+
+      
+
+     
     </main>
   );
 }
