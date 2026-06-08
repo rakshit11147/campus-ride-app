@@ -1,7 +1,14 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Navbar from "@/components/Navbar";
 export default function LoginPage() {
+const [mobile, setMobile] = useState("");
+const [password, setPassword] = useState("");
+
+const router = useRouter();
   return (
     <>
     <Navbar/>
@@ -12,16 +19,45 @@ export default function LoginPage() {
         <Input
           type="Mobile Number"
           placeholder="Mobile Number"
+          value={mobile}
+          onChange={(e) => setMobile(e.target.value)}
 
         />
 
         <Input
           type="password"
           placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
 
         />
 
-        <Button>
+        <Button
+        onClick={async () => {
+          const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              mobile,
+              password,
+            }),
+          });
+      
+          const data = await response.json();
+      
+          if (data.success) {
+            if (data.role === "PASSENGER") {
+              router.push("/passenger/dashboard");
+            } else {
+              router.push("/driver/dashboard");
+            }
+          } else {
+            alert(data.message);
+          }
+        }}
+        >
           Login
         </Button>
       </div>
