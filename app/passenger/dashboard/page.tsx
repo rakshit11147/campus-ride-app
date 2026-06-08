@@ -11,6 +11,10 @@ export default function PassengerDashboard() {
 
       <div className="border p-4 rounded-lg">
         <p>No rides booked yet.</p>
+
+      <button className="bg-white text-black px-6 py-2 rounded-lg mb-6">
+        Book New Ride
+      </button>
       </div>
     </main>
   );
