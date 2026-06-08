@@ -57,7 +57,7 @@ export default function PassengerDashboard() {
         passengers,
       })
     }
-    >
+   >
       Request Ride
     </Button>
 
@@ -70,6 +70,29 @@ export default function PassengerDashboard() {
    <p>Destination: {destination || "-"}</p>
    <p>Passengers: {passengers || "-"}</p>
   </div>
+  {ride && (
+  <div className="mt-6 border rounded-lg p-4">
+    <h3 className="text-xl font-semibold mb-3">
+      Requested Ride
+    </h3>
+
+    <p>
+      <strong>From:</strong> {ride.pickup}
+    </p>
+
+    <p>
+      <strong>To:</strong> {ride.destination}
+    </p>
+
+    <p>
+      <strong>Passengers:</strong> {ride.passengers}
+    </p>
+
+    <p className="mt-2 text-yellow-500">
+      Waiting for Driver
+    </p>
+  </div>
+   )}
   </div>
   </div>
 
