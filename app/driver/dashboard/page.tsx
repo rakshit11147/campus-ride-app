@@ -1,5 +1,8 @@
+"use client";
+import { useState } from "react";
 import Button from "@/components/Button";
 export default function DriverDashboard() {
+  const [isOnline, setIsOnline] = useState(false);
   return (
     <main className="min-h-screen p-6">
       <h1 className="text-4xl font-bold mb-2">
@@ -20,8 +23,10 @@ export default function DriverDashboard() {
           <p><strong>To:</strong> IIT Roorkee Hostel</p>
           <p><strong>Passengers:</strong> 2</p>
 
-          <Button>
-            Accept Ride
+          <Button 
+          onClick={() => setIsOnline(!isOnline)}
+          >
+          {isOnline ? "Go Offline" : "Go Online"}
           </Button>
         
       </div>
