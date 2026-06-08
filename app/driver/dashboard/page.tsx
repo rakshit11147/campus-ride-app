@@ -15,11 +15,18 @@ export default function DriverDashboard() {
 
       <p className="mb-6">
        Status:{" "}
-       <span className="font-semibold">
-         {isOnline ? "Online" : "Offline"}
-       </span>
-      </p>
+       <span
+        className={
+        isOnline
+        ? "font-semibold text-green-500"
+        : "font-semibold text-red-500"
+        }
+        >
+        {isOnline ? "Online" : "Offline"}
+        </span>
+       </p>
 
+     
 
         <h2 className="text-2xl font-semibold mb-6">
           Available Ride Requests
