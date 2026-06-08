@@ -1,5 +1,8 @@
+import Navbar from "@/components/Navbar";
 export default function RegisterPage() {
   return (
+    <>
+    <Navbar/>
     <main className="min-h-screen flex items-center justify-center">
       <div className="w-96 space-y-4">
         <h1 className="text-3xl font-bold">Register</h1>
@@ -38,5 +41,6 @@ export default function RegisterPage() {
         </button>
       </div>
     </main>
+    </>
   );
 }

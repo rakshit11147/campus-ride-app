@@ -1,5 +1,8 @@
+import Navbar from "@/components/Navbar";
 export default function LoginPage() {
   return (
+    <>
+    <Navbar/>
     <main className="min-h-screen flex items-center justify-center">
       <div className="w-96 space-y-4">
         <h1 className="text-3xl font-bold">Login</h1>
@@ -21,5 +24,6 @@ export default function LoginPage() {
         </button>
       </div>
     </main>
+    </>
   );
 }
