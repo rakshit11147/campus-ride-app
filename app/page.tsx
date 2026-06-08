@@ -1,6 +1,10 @@
+import Navbar from "@/components/Navbar";
 import Link from "next/link";
+
 export default function Home() {
   return (
+    <>
+    <Navbar /> 
     <main className="min-h-screen flex flex-col items-center justify-center text-center p-6">
       <h1 className="text-5xl font-bold mb-4">
         Campus Ride Platform
@@ -26,5 +30,6 @@ export default function Home() {
         </Link>
       </div>
     </main>
+    </>
   );
 }
