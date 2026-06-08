@@ -6,6 +6,13 @@ export default function PassengerDashboard() {
   const [pickup, setPickup] = useState("");
   const [destination, setDestination] = useState("");
   const [passengers, setPassengers] = useState("");
+
+  const [ride, setRide] = useState<{
+    pickup: string;
+    destination: string;
+    passengers: string;
+  } | null>(null);
+
   return (
     <main className="min-h-screen p-6">
       <h1 className="text-4xl font-bold mb-6">
@@ -42,7 +49,15 @@ export default function PassengerDashboard() {
 
     />
 
-    <Button>
+    <Button
+    onClick={() =>
+      setRide({
+        pickup,
+        destination,
+        passengers,
+      })
+    }
+    >
       Request Ride
     </Button>
 
