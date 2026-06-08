@@ -9,18 +9,20 @@ export default function DriverDashboard() {
         Manage ride requests and availability
       </p>
 
-      <div className="border rounded-lg p-8 text-center">
-        <h2 className="text-2xl font-semibold mb-3">
-          No Active Rides
+
+        <h2 className="text-2xl font-semibold mb-6">
+          Available Ride Requests
         </h2>
 
-        <p className="text-gray-400 mb-6">
-          You are currently offline.
-        </p>
+        <div className="border rounded-lg p-4 mb-4">
+          <p><strong>From:</strong> Main Gate</p>
+          <p><strong>To:</strong> IIT Roorkee Hostel</p>
+          <p><strong>Passengers:</strong> 2</p>
 
-        <button className="bg-white text-black px-6 py-3 rounded-lg">
-          Go Online
-        </button>
+          <button className="bg-white text-black px-4 py-2 rounded-lg mt-4">
+            Accept Ride
+          </button>
+        
       </div>
     </main>
   );
