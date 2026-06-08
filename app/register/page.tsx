@@ -1,3 +1,4 @@
+import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Navbar from "@/components/Navbar";
 export default function RegisterPage() {
@@ -37,9 +38,9 @@ export default function RegisterPage() {
         </select>
       </div>
 
-        <button className="w-full bg-white text-black p-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+        <Button>
           Register
-        </button>
+        </Button>
       </div>
     </main>
     </>
