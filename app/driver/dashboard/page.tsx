@@ -6,6 +6,11 @@ import Button from "@/components/Button";
 
 export default function DriverDashboard() {
   const [isOnline, setIsOnline] = useState(false);
+const [vehicleNumber, setVehicleNumber] = useState("");
+const [vehicleModel, setVehicleModel] = useState("");
+const [licenseNumber, setLicenseNumber] = useState("");
+const [verificationStatus, setVerificationStatus] =
+  useState("");
 
   const router = useRouter();
 
@@ -13,8 +18,20 @@ export default function DriverDashboard() {
     const role = localStorage.getItem("role");
 
     if (role !== "DRIVER") {
-      router.push("/passenger/dashboard");
+      router.replace("/passenger/dashboard");
     }
+
+    fetch("/api/profile")
+  .then((res) => res.json())
+  .then((data) => {
+    setVehicleNumber(data.driver?.vehicleNumber || "");
+    setVehicleModel(data.driver?.vehicleModel || "");
+    setLicenseNumber(data.driver?.licenseNumber || "");
+    setVerificationStatus(
+      data.driver?.verificationStatus || ""
+    );
+  });
+
   }, [router]);
 
   return (
@@ -24,11 +41,37 @@ export default function DriverDashboard() {
       </h1>
 
       <p className="text-gray-400 mb-8">
-        Manage ride requests and availability
-      </p>
+       Manage ride requests and availability
+  </p>
 
-      <p className="mb-6">
-        Status:{" "}
+  <div className="border rounded-lg p-4 mb-6">
+  <h2 className="text-xl font-semibold mb-3">
+    Driver Information
+  </h2>
+
+  <p>
+  <strong>Vehicle Number:</strong>{" "}
+  {vehicleNumber}
+  </p>
+
+  <p>
+  <strong>Vehicle Model:</strong>{" "}
+  {vehicleModel}
+  </p>
+
+  <p>
+  <strong>License Number:</strong>{" "}
+  {licenseNumber}
+  </p>
+
+  <p>
+  <strong>Verification Status:</strong>{" "}
+  {verificationStatus}
+  </p>
+</div>
+
+<p className="mb-6">
+  Status:{" "}
         <span
           className={
             isOnline

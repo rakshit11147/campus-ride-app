@@ -1,13 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 
 export default function ProfilePage() {
   const [name, setName] = useState("");
-  const [mobile] = useState("");
-  const [role] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [role, setRole] = useState("");
+
+  useEffect(() => {
+    fetch("/api/profile")
+      .then((res) => res.json())
+      .then((data) => {
+        setName(data.name);
+        setMobile(data.mobile);
+        setRole(data.role);
+      });
+  }, []);
+
+  async function updateProfile() {
+    const response = await fetch(
+      "/api/profile",
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+        body: JSON.stringify({
+          name,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.id) {
+      alert("Profile updated");
+    }
+  }
 
   return (
     <main className="min-h-screen p-6">
@@ -19,7 +51,9 @@ export default function ProfilePage() {
         <Input
           placeholder="Name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) =>
+            setName(e.target.value)
+          }
         />
 
         <Input
@@ -34,13 +68,22 @@ export default function ProfilePage() {
           readOnly
         />
 
-        <Button
-          onClick={() => {
-            alert("Profile updated");
-          }}
-          >
+        <Button onClick={updateProfile}>
           Update Profile
         </Button>
+        <Button
+        onClick={async () => {
+       await fetch("/api/auth/logout", {
+       method: "POST",
+    });
+
+    localStorage.removeItem("role");
+
+    window.location.href = "/login";
+    }}
+    >
+      Logout
+    </Button>
       </div>
     </main>
   );

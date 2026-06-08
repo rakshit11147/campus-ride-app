@@ -22,7 +22,7 @@ export default function PassengerDashboard() {
     const role = localStorage.getItem("role");
 
     if (role !== "PASSENGER") {
-      router.push("/driver/dashboard");
+      router.replace("/driver/dashboard");
     }
   }, [router]);
 
