@@ -1,7 +1,13 @@
+"use client";
+import { useState } from "react";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Navbar from "@/components/Navbar";
 export default function RegisterPage() {
+const [name, setName] = useState("");
+const [mobile, setMobile] = useState("");
+const [password, setPassword] = useState("");
+const [role, setRole] = useState("Passenger");
   return (
     <>
     <Navbar/>
@@ -12,18 +18,24 @@ export default function RegisterPage() {
         <Input
           type="text"
           placeholder="Full Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
 
         />
 
         <Input
           type="Mobile Number"
           placeholder="Mobile Number"
+          value={mobile}
+          onChange={(e) => setMobile(e.target.value)}
 
         />
         
         <Input
         type="password"
         placeholder="Password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
 
       />
       
@@ -32,7 +44,11 @@ export default function RegisterPage() {
           Register As
         </label>
       
-        <select className="w-full border p-2 rounded">
+        <select 
+         value={role}
+         onChange={(e) => setRole(e.target.value)}
+         className="w-full border p-2 rounded"
+         >
           <option>Passenger</option>
           <option>Driver</option>
         </select>
