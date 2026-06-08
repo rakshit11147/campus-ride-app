@@ -1,3 +1,5 @@
+import Input from "@/components/Input";
+import Button from "@/components/Button";
 export default function PassengerDashboard() {
   return (
     <main className="min-h-screen p-6">
@@ -15,27 +17,24 @@ export default function PassengerDashboard() {
   </h2>
 
   <div className="space-y-4">
-    <input
-      type="text"
+    <Input
       placeholder="Pickup Location"
-      className="w-full p-3 border rounded-lg"
+
     />
 
-    <input
-      type="text"
+    <Input
       placeholder="Destination"
-      className="w-full p-3 border rounded-lg"
+
     />
 
-    <input
-      type="number"
+    <Input
       placeholder="Number of Passengers"
-      className="w-full p-3 border rounded-lg"
+
     />
 
-    <button className="bg-white text-black px-6 py-3 rounded-lg">
+    <Button>
       Request Ride
-    </button>
+    </Button>
   </div>
   </div>
 
