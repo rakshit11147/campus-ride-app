@@ -1,3 +1,4 @@
+import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Navbar from "@/components/Navbar";
 export default function LoginPage() {
@@ -20,9 +21,9 @@ export default function LoginPage() {
 
         />
 
-        <button className="w-full bg-white text-black p-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+        <Button>
           Login
-        </button>
+        </Button>
       </div>
     </main>
     </>
