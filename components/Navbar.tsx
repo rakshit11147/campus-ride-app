@@ -13,6 +13,8 @@ export default function Navbar() {
         <Link href="/">Home</Link>
         <Link href="/login">Login</Link>
         <Link href="/register">Register</Link>
+        <Link href="/passenger/dashboard">Passenger</Link>
+        <Link href="/driver/dashboard">Driver</Link>
       </div>
     </nav>
   );
