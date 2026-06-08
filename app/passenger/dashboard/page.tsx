@@ -1,7 +1,10 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
+
 export default function PassengerDashboard() {
   const [pickup, setPickup] = useState("");
   const [destination, setDestination] = useState("");
@@ -12,6 +15,16 @@ export default function PassengerDashboard() {
     destination: string;
     passengers: string;
   } | null>(null);
+
+  const router = useRouter();
+
+  useEffect(() => {
+    const role = localStorage.getItem("role");
+
+    if (role !== "PASSENGER") {
+      router.push("/driver/dashboard");
+    }
+  }, [router]);
 
   return (
     <main className="min-h-screen p-6">
@@ -24,81 +37,76 @@ export default function PassengerDashboard() {
       </p>
 
       <div className="border rounded-lg p-8">
-  <h2 className="text-2xl font-semibold mb-6">
-    Book a Ride
-  </h2>
+        <h2 className="text-2xl font-semibold mb-6">
+          Book a Ride
+        </h2>
 
-  <div className="space-y-4">
-    <Input
-      placeholder="Pickup Location"
-      value={pickup}
-      onChange={(e) => setPickup(e.target.value)}
-    />
+        <div className="space-y-4">
+          <Input
+            placeholder="Pickup Location"
+            value={pickup}
+            onChange={(e) => setPickup(e.target.value)}
+          />
 
-    <Input
-      placeholder="Destination"
-      value={destination}
-      onChange={(e) => setDestination(e.target.value)}
+          <Input
+            placeholder="Destination"
+            value={destination}
+            onChange={(e) => setDestination(e.target.value)}
+          />
 
-    />
+          <Input
+            placeholder="Number of Passengers"
+            value={passengers}
+            onChange={(e) => setPassengers(e.target.value)}
+          />
 
-    <Input
-      placeholder="Number of Passengers"
-      value={passengers}
-      onChange={(e) => setPassengers(e.target.value)}
+          <Button
+            onClick={() =>
+              setRide({
+                pickup,
+                destination,
+                passengers,
+              })
+            }
+          >
+            Request Ride
+          </Button>
 
-    />
+          <div className="mt-6 text-left">
+            <h3 className="font-semibold mb-2">
+              Ride Preview
+            </h3>
 
-    <Button
-    onClick={() =>
-      setRide({
-        pickup,
-        destination,
-        passengers,
-      })
-    }
-   >
-      Request Ride
-    </Button>
+            <p>Pickup: {pickup || "-"}</p>
+            <p>Destination: {destination || "-"}</p>
+            <p>Passengers: {passengers || "-"}</p>
+          </div>
 
-  <div className="mt-6 text-left">
-   <h3 className="font-semibold mb-2">
-    Ride Preview
-   </h3>
+          {ride && (
+            <div className="mt-6 border rounded-lg p-4">
+              <h3 className="text-xl font-semibold mb-3">
+                Requested Ride
+              </h3>
 
-   <p>Pickup: {pickup || "-"}</p>
-   <p>Destination: {destination || "-"}</p>
-   <p>Passengers: {passengers || "-"}</p>
-  </div>
-  {ride && (
-  <div className="mt-6 border rounded-lg p-4">
-    <h3 className="text-xl font-semibold mb-3">
-      Requested Ride
-    </h3>
+              <p>
+                <strong>From:</strong> {ride.pickup}
+              </p>
 
-    <p>
-      <strong>From:</strong> {ride.pickup}
-    </p>
+              <p>
+                <strong>To:</strong> {ride.destination}
+              </p>
 
-    <p>
-      <strong>To:</strong> {ride.destination}
-    </p>
+              <p>
+                <strong>Passengers:</strong> {ride.passengers}
+              </p>
 
-    <p>
-      <strong>Passengers:</strong> {ride.passengers}
-    </p>
-
-    <p className="mt-2 text-yellow-500">
-      Waiting for Driver
-    </p>
-  </div>
-   )}
-  </div>
-  </div>
-
-      
-
-     
+              <p className="mt-2 text-yellow-500">
+                Waiting for Driver
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
     </main>
   );
 }

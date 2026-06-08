@@ -41,6 +41,7 @@ export async function POST(request: Request) {
         }
       );
     }
+    console.log("USER ROLE =", user.role);
     
 
     const token = jwt.sign(
